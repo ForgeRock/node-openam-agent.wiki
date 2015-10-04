@@ -1,4 +1,3 @@
-# OpenAMClient class
 This class is used to access OpenAM APIs.
 
 #### getServerInfo()
