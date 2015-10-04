@@ -26,6 +26,8 @@ var app = express(),
         password: 'changeit',
         realm: '/'
     });
+
+app.use(agent.shield(new CookieShield()));
 ```
 
 The agent can use implementations of the `Shield` class to protect resources. A shield can execute any code and then 
