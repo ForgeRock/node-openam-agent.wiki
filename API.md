@@ -5,7 +5,7 @@ node-openam-agent exposes most of its core functionality to let you access all s
 * [Shield class](Shield)
     - [CookieShield class](Shield#cookieshield-class)
     - [PolicyShield class](Shield#policyshield-class)
-    - [OAuth2Shield class](Shield#oauth2shield-class
+    - [OAuth2Shield class](Shield#oauth2shield-class)
     - [BasicAuthShield class](Shield#basicauthshield-class)
 * [PolicyAgent class](PolicyAgent)
 * [OpenAMClient class](OpenAMClient)
