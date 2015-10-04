@@ -43,7 +43,7 @@ app.use(agent.shield(new MyShield({foo: 'bar'})));
 This shield checks if the request contains a session cookie and validates it against OpenAM. The session is cached if 
 notifications are enabled, otherwise it's re-validated for every request.
 
-### CookieShield(params)
+### constructor(params)
 The constructor function can be called with a `params` object or a string (whose value will be used to override the
 default cookie name). Available options:
 
@@ -71,7 +71,7 @@ app.use('/some/protected/route', agent.shield(cookieShield), agent.shield(policy
 
 ```
 
-## PolicyShield(applicationName)
+### constructor(applicationName)
 The constructor function can be called with an `applicationName` argument whose value will be used as the application 
 name when fetching policy decisions. Default: `iPlanetAMWebAgentService`;
 
@@ -85,38 +85,16 @@ service. The access_token must be sent in an Authorization header:
 curl -H 'Authorization Bearer 2dcaac7a-8ce1-4e62-8b3a-0d0b9949cc98' http://app.example.com:8080/mobile
 ```
 
-### OAUth2Shield(realm)
+### constructor(realm)
 `realm` is the OpenAM realm in which the token should validated (default: `/`).
 
 
-### BasicAuthShield class
+## BasicAuthShield class
 This shield will enforce basic auth. Credentials will be checked against OpenAM.
 
-## BasicAuthShield(params)
+### constructor(params)
 Available params:
 
 * **realm**: name of the realm in OpenAM to which the suer should be authenticated (default: `/`)
 * **service**: chain/service name used for authentication
 * **module**: module name used for authentication (overrides `service`)
-
-
-### NotificationHandler class
-Returns an object that can be used to manage notifications. Used internally by `PolicyAgent`. 
-
-### router
-An instance of `express.Router`. It can be used as a middleware for your express application. It adds a single route:
-`/agent/notifications` which can be used to receive notifications from OpenAM. When a notification is received, its
-contents will be parsed and handled by one of the handler functions.
- 
-### sessionNotification()
-Notification handler for session notifications. When a session notification is received, it will emit a `session` event.
-CookieShield instances listen on this event to delete any destroyed cookies from the agent's session cache. 
-
-```javascript
-app.use(agent.notifications.router);
-agent.notifications.on('session', function (session) {
-    console.log('server - session changed: %s', JSON.stringify(session));
-});
-```
-
-(more notification handlers are coming soon...)
