@@ -1,4 +1,4 @@
-Welcome to the node-openam-agent wiki!
+The node-openam-agent package is a OpenAM Policy Agent implementation written in JavaScript for nodejs applications that use the express framework. Highly hackable.
 
 - [Concepts](Concepts)
 - [API docs](API)
