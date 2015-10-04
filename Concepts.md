@@ -1,6 +1,3 @@
-# Concepts
-The node-openam-agent package is a OpenAM Policy Agent implementation written in JavaScript for nodejs applications that use the express framework.
-
 ## Policy Agent
 A Policy Agent is an application that enforces access control decisions provided by OpenAM. The agent is usually a filter inside the resource server that sits between the request and the resource. When a request comes in, the agent gets decisions from OpenAM and allows or denies the resource to be delivered to the requester.
 
