@@ -3,5 +3,8 @@ node-openam-agent exposes most of its core functionality to let you access all s
 # Public APIs
 
 * [Shield class](Shield)
-* [OpenAMCLient class](OpenAMCLient)
 * [PolicyAgent class](PolicyAgent)
+* [OpenAMClient class](OpenAMClient)
+* [NotificationHandler class](NotificationHandler)
+* [Logger](Logger)
+* [Cache](Cache)
