@@ -1,8 +1,8 @@
 - [Shield class](#shield-class)
-    - [CookieShield class](#cookieshield-class)
-    - [PolicyShield class](#policyshield-class)
-    - [OAuth2Shield class](#oauth2shield-class)
-    - [BasicAuthShield class](#basicauthshield-class)
+- [CookieShield class](#cookieshield-class)
+- [PolicyShield class](#policyshield-class)
+- [OAuth2Shield class](#oauth2shield-class)
+- [BasicAuthShield class](#basicauthshield-class)
 
 ## Shield class
 
