@@ -1,5 +1,20 @@
 Welcome to the node-openam-agent wiki!
 
+- [API docs](API)
+    - [Shield class](Shield)
+        - [CookieShield class](Shield#cookieshield-class)
+        - [PolicyShield class](Shield#policyshield-class)
+        - [OAuth2Shield class](Shield#oauth2shield-class)
+        - [BasicAuthShield class](Shield#basicauthshield-class)
+    - [PolicyAgent class](PolicyAgent)
+    - [OpenAMClient class](OpenAMClient)
+    - [NotificationHandler class](NotificationHandler)
+    - [Logger class](Logger)
+    - [Cache class](Cache)
+- [Code examples](Examples)
+- [Demo app](https://github.com/zoltantarcsay/node-openam-agent-demo)
+
+
 # Concepts
 The node-openam-agent package is a OpenAM Policy Agent implementation written in JavaScript for nodejs applications that use the express framework.
 
