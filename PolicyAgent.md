@@ -181,6 +181,6 @@ creates a new agent session before sending the request again
 
 | Param | Type | Description |
 | --- | --- | --- |
-| reqFn |  | Function that returns a Promise |
-| attempts |  | Number number of attempts to retry the function; default: 0 (no retries) |
+| reqFn | <code>function</code> | Function that returns a Promise |
+| attempts | <code>number</code> | Number of attempts to retry the function; default: 0 (no retries) |
 | [name] | <code>string</code> | Name |
