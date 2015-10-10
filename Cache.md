@@ -36,14 +36,14 @@ If the entry is not found, reject
 
 <a name="Cache+put"></a>
 ### cache.put(key, value) ⇒ <code>Promise</code>
-Store (upsert) a single cached item
+Store a single cached item (overwrites existing)
 
 **Kind**: instance method of <code>[Cache](#Cache)</code>  
 
 | Param | Type |
 | --- | --- |
 | key | <code>string</code> | 
-| value | <code>string</code> | 
+| value | <code>\*</code> | 
 
 <a name="Cache+remove"></a>
 ### cache.remove(key) ⇒ <code>Promise</code>
@@ -58,14 +58,60 @@ Remove a single cached item
 <a name="SimpleCache"></a>
 ## SimpleCache
 **Kind**: global class  
+
+* [SimpleCache](#SimpleCache)
+  * [new SimpleCache()](#new_SimpleCache_new)
+  * [.get(key)](#SimpleCache+get) ⇒ <code>Promise</code>
+  * [.put(key, value)](#SimpleCache+put)
+  * [.remove(key)](#SimpleCache+remove) ⇒ <code>Promise</code>
+
 <a name="new_SimpleCache_new"></a>
 ### new SimpleCache()
 Cache implementation that stores entries in an object in memory (not efficient for large caches)
 
 
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| [options.expireAfterSeconds] | <code>number</code> | <code>60</code> | Expiration time in seconds (set to 0 to never expire) |
+| Param | Type | Description |
+| --- | --- | --- |
+| [options.expireAfterSeconds] | <code>number</code> | Expiration time in seconds (if undefined, entries won't expire) |
+
+**Example**  
+```js
+var agent = new PolicyAgent({
+  cache: new SimpleCache({expireAfterSeconds: 600}) // cached entries expire after 10 minutes
+  ...
+})
+```
+<a name="SimpleCache+get"></a>
+### simpleCache.get(key) ⇒ <code>Promise</code>
+Get a single cached item
+If the entry is not found, reject
+
+**Kind**: instance method of <code>[SimpleCache](#SimpleCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+
+<a name="SimpleCache+put"></a>
+### simpleCache.put(key, value)
+Store a single cached item (overwrites existing)
+
+**Kind**: instance method of <code>[SimpleCache](#SimpleCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+| value | <code>\*</code> | 
+
+<a name="SimpleCache+remove"></a>
+### simpleCache.remove(key) ⇒ <code>Promise</code>
+Remove a single cached item
+
+**Kind**: instance method of <code>[SimpleCache](#SimpleCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
 
 <a name="MongoCache"></a>
 ## MongoCache
@@ -73,6 +119,14 @@ Cache implementation that stores entries in an object in memory (not efficient f
 **Todo**
 
 - [ ] move to separate module
+
+
+* [MongoCache](#MongoCache)
+  * [new MongoCache()](#new_MongoCache_new)
+  * [.get(key)](#MongoCache+get) ⇒ <code>Promise</code>
+  * [.put(key, value)](#MongoCache+put)
+  * [.remove(key)](#MongoCache+remove) ⇒ <code>Promise</code>
+  * [.close()](#MongoCache+close) ⇒ <code>Promise</code>
 
 <a name="new_MongoCache_new"></a>
 ### new MongoCache()
@@ -85,12 +139,94 @@ Cache implementation for MongoDB
 | [options.expireAfterSeconds] | <code>number</code> | <code>60</code> | Expiration time in seconds |
 | [options.collectionName] | <code>string</code> | <code>&quot;agentcache&quot;</code> | MongoDB collection name |
 
+**Example**  
+```js
+var mongoCache = new MongoCache({
+  url: 'mongodb://db.example.com/mydb',
+  expireAfterSeconds: 600,
+  collectionName: 'sessions'
+});
+```
+<a name="MongoCache+get"></a>
+### mongoCache.get(key) ⇒ <code>Promise</code>
+Get a single cached item
+If the entry is not found, reject
+
+**Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+
+**Example**  
+```js
+mongoCache.get('foo').then(function (cached) {
+  console.log(cached);
+}).catch(function (err) {
+  console.error(err);
+});
+```
+<a name="MongoCache+put"></a>
+### mongoCache.put(key, value)
+Store a single cached item (overwrites existing)
+
+**Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+| value | <code>\*</code> | 
+
+**Example**  
+```js
+mongoCache.put('foo', {bar: 'baz'}).then(function () {
+  console.log('foo saved to cache');
+}).catch(function (err) {
+  console.error(err);
+});
+```
+<a name="MongoCache+remove"></a>
+### mongoCache.remove(key) ⇒ <code>Promise</code>
+Remove a single cached item
+
+**Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+
+**Example**  
+```js
+mongoCache.remove('foo').then(function () {
+  console.log('foo removed from cache');
+}).catch(function (err) {
+  console.error(err);
+});
+```
+<a name="MongoCache+close"></a>
+### mongoCache.close() ⇒ <code>Promise</code>
+Closes the database connection
+
+**Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
+**Example**  
+```js
+mongoCache.close().then(function () {
+  console.log('cache closed');
+});
+```
 <a name="MemcachedCache"></a>
 ## MemcachedCache
 **Kind**: global class  
 **Todo**
 
 - [ ] move to separate module
+
+
+* [MemcachedCache](#MemcachedCache)
+  * [new MemcachedCache()](#new_MemcachedCache_new)
+  * [.get(key)](#MemcachedCache+get) ⇒ <code>Promise</code>
+  * [.put(key, value)](#MemcachedCache+put)
+  * [.remove(key)](#MemcachedCache+remove) ⇒ <code>Promise</code>
 
 <a name="new_MemcachedCache_new"></a>
 ### new MemcachedCache()
@@ -101,3 +237,67 @@ Cache implementation for memcached
 | --- | --- | --- | --- |
 | [options.url] | <code>string</code> | <code>&quot;http://localhost/11211&quot;</code> | memcached URL |
 | [options.expireAfterSeconds] | <code>number</code> | <code>60</code> | Expiration time in seconds |
+
+**Example**  
+```js
+var memcachedCache = new MemcachedCache({
+  url: 'cache.example.com:11211',
+  expireAfterSeconds: 600
+});
+```
+<a name="MemcachedCache+get"></a>
+### memcachedCache.get(key) ⇒ <code>Promise</code>
+Get a single cached item
+If the entry is not found, reject
+
+**Kind**: instance method of <code>[MemcachedCache](#MemcachedCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+
+**Example**  
+```js
+memcachedCache.get('foo').then(function (cached) {
+  console.log(cached);
+}).catch(function (err) {
+  console.error(err);
+});
+```
+<a name="MemcachedCache+put"></a>
+### memcachedCache.put(key, value)
+Store a single cached item (overwrites existing)
+
+**Kind**: instance method of <code>[MemcachedCache](#MemcachedCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+| value | <code>\*</code> | 
+
+**Example**  
+```js
+memcachedCache.put('foo', {bar: 'baz'}).then(function () {
+  console.log('foo saved to cache');
+}).catch(function (err) {
+  console.error(err);
+});
+```
+<a name="MemcachedCache+remove"></a>
+### memcachedCache.remove(key) ⇒ <code>Promise</code>
+Remove a single cached item
+
+**Kind**: instance method of <code>[MemcachedCache](#MemcachedCache)</code>  
+
+| Param | Type |
+| --- | --- |
+| key | <code>string</code> | 
+
+**Example**  
+```js
+memcachedCache.remove('foo').then(function () {
+  console.log('foo removed from cache');
+}).catch(function (err) {
+  console.error(err);
+});
+```
