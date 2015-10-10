@@ -79,11 +79,11 @@ Main shield logic; override this method. Calls fail() or success().
 **Kind**: global class  
 
 * [CookieShield](#CookieShield)
-  * [new CookieShield()](#new_CookieShield_new)
+  * [new CookieShield([options])](#new_CookieShield_new)
   * [.evaluate(req, success, fail)](#CookieShield+evaluate) ⇒ <code>Promise</code>
 
 <a name="new_CookieShield_new"></a>
-### new CookieShield()
+### new CookieShield([options])
 Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
 and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
 every request.
@@ -91,6 +91,7 @@ every request.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
+| [options] | <code>object</code> |  | Options |
 | [options.cookieName] | <code>string</code> |  | overrides the cookie name that was retrieved from OpenAM with [PolicyAgent#getServerInfo()](PolicyAgent#getServerInfo()) |
 | [options.noRedirect] | <code>boolean</code> |  | if {true}, the agent will not redirect to OpenAM's login page for authentication, only return a 401 response |
 | [options.getProfiles] | <code>boolean</code> | <code>false</code> | If {true}, the agent will fetch and cache the user's profile when validating the session |
@@ -113,13 +114,18 @@ Main shield logic; override this method. Calls fail() or success().
 **Kind**: global class  
 
 * [OAuth2Shield](#OAuth2Shield)
-  * [new OAuth2Shield()](#new_OAuth2Shield_new)
+  * [new OAuth2Shield([realm])](#new_OAuth2Shield_new)
   * [.evaluate(req, success, fail)](#OAuth2Shield+evaluate) ⇒ <code>Promise</code>
 
 <a name="new_OAuth2Shield_new"></a>
-### new OAuth2Shield()
+### new OAuth2Shield([realm])
 Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
 issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.
+
+
+| Param | Type | Default |
+| --- | --- | --- |
+| [realm] | <code>string</code> | <code>&quot;/&quot;</code> | 
 
 **Example**  
 ```js
@@ -142,17 +148,18 @@ Main shield logic; override this method. Calls fail() or success().
 **Kind**: global class  
 
 * [BasicAuthShield](#BasicAuthShield)
-  * [new BasicAuthShield()](#new_BasicAuthShield_new)
+  * [new BasicAuthShield([options])](#new_BasicAuthShield_new)
   * [.evaluate(req, success, fail)](#BasicAuthShield+evaluate) ⇒ <code>Promise</code>
 
 <a name="new_BasicAuthShield_new"></a>
-### new BasicAuthShield()
+### new BasicAuthShield([options])
 Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
 No session will be created.
 
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
+| [options] | <code>object</code> |  | Options |
 | [options.realm] | <code>string</code> | <code>&quot;/&quot;</code> | Name of the realm in OpenAM to which the suer should be authenticated |
 | [options.service] | <code>string</code> |  | Name of the service (i.e. chain) used for authentication |
 | [options.module] | <code>string</code> |  | Name of the module used for authentication (overrides {service}) |
@@ -208,3 +215,4 @@ Main shield logic; override this method. Calls fail() or success().
 | req | <code>Request</code> | 
 | success | <code>function</code> | 
 | fail | <code>function</code> | 
+
