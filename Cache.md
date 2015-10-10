@@ -130,7 +130,7 @@ Remove a single cached item
 * [MongoCache](#MongoCache) ⇐ <code>[Cache](#Cache)</code>
   * [new MongoCache([options])](#new_MongoCache_new)
   * [.get(key)](#MongoCache+get) ⇒ <code>Promise</code>
-  * [.put(key, value)](#MongoCache+put)
+  * [.put(key, value)](#MongoCache+put) ⇒ <code>Promise</code>
   * [.remove(key)](#MongoCache+remove) ⇒ <code>Promise</code>
   * [.close()](#MongoCache+close) ⇒ <code>Promise</code>
 
@@ -175,7 +175,7 @@ mongoCache.get('foo').then(function (cached) {
 });
 ```
 <a name="MongoCache+put"></a>
-### mongoCache.put(key, value)
+### mongoCache.put(key, value) ⇒ <code>Promise</code>
 Store a single cached item (overwrites existing)
 
 **Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
@@ -236,7 +236,7 @@ mongoCache.close().then(function () {
 * [MemcachedCache](#MemcachedCache) ⇐ <code>[Cache](#Cache)</code>
   * [new MemcachedCache([options])](#new_MemcachedCache_new)
   * [.get(key)](#MemcachedCache+get) ⇒ <code>Promise</code>
-  * [.put(key, value)](#MemcachedCache+put)
+  * [.put(key, value)](#MemcachedCache+put) ⇒ <code>Promise</code>
   * [.remove(key)](#MemcachedCache+remove) ⇒ <code>Promise</code>
 
 <a name="new_MemcachedCache_new"></a>
@@ -278,7 +278,7 @@ memcachedCache.get('foo').then(function (cached) {
 });
 ```
 <a name="MemcachedCache+put"></a>
-### memcachedCache.put(key, value)
+### memcachedCache.put(key, value) ⇒ <code>Promise</code>
 Store a single cached item (overwrites existing)
 
 **Kind**: instance method of <code>[MemcachedCache](#MemcachedCache)</code>  
