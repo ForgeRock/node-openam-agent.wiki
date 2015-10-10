@@ -53,6 +53,10 @@ Main shield logic; override this method. Calls fail() or success().
 
 <a name="new_CookieShield_new"></a>
 ### new CookieShield([options])
+Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
+and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
+every request.
+
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -97,6 +101,9 @@ Initializes the shield (used by PolicyAgent#shield()
 
 <a name="new_OAuth2Shield_new"></a>
 ### new OAuth2Shield([realm])
+Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
+issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.
+
 
 | Param | Type | Default |
 | --- | --- | --- |
@@ -141,6 +148,9 @@ Initializes the shield (used by PolicyAgent#shield()
 
 <a name="new_BasicAuthShield_new"></a>
 ### new BasicAuthShield([options])
+Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
+No session will be created.
+
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -184,6 +194,10 @@ Initializes the shield (used by PolicyAgent#shield()
 
 <a name="new_PolicyShield_new"></a>
 ### new PolicyShield([applicationName])
+Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
+requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
+chain with CookieShield
+
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
