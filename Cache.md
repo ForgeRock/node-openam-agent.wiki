@@ -2,11 +2,11 @@
 <dl>
 <dt><a href="#Cache">Cache</a></dt>
 <dd></dd>
-<dt><a href="#SimpleCache">SimpleCache</a></dt>
+<dt><a href="#SimpleCache">SimpleCache</a> ⇐ <code><a href="#Cache">Cache</a></code></dt>
 <dd></dd>
-<dt><a href="#MongoCache">MongoCache</a></dt>
+<dt><a href="#MongoCache">MongoCache</a> ⇐ <code><a href="#Cache">Cache</a></code></dt>
 <dd></dd>
-<dt><a href="#MemcachedCache">MemcachedCache</a></dt>
+<dt><a href="#MemcachedCache">MemcachedCache</a> ⇐ <code><a href="#Cache">Cache</a></code></dt>
 <dd></dd>
 </dl>
 <a name="Cache"></a>
@@ -56,10 +56,11 @@ Remove a single cached item
 | key | <code>string</code> | 
 
 <a name="SimpleCache"></a>
-## SimpleCache
+## SimpleCache ⇐ <code>[Cache](#Cache)</code>
 **Kind**: global class  
+**Extends:** <code>[Cache](#Cache)</code>  
 
-* [SimpleCache](#SimpleCache)
+* [SimpleCache](#SimpleCache) ⇐ <code>[Cache](#Cache)</code>
   * [new SimpleCache([options])](#new_SimpleCache_new)
   * [.get(key)](#SimpleCache+get) ⇒ <code>Promise</code>
   * [.put(key, value)](#SimpleCache+put)
@@ -88,6 +89,7 @@ Get a single cached item
 If the entry is not found, reject
 
 **Kind**: instance method of <code>[SimpleCache](#SimpleCache)</code>  
+**Overrides:** <code>[get](#Cache+get)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -98,6 +100,7 @@ If the entry is not found, reject
 Store a single cached item (overwrites existing)
 
 **Kind**: instance method of <code>[SimpleCache](#SimpleCache)</code>  
+**Overrides:** <code>[put](#Cache+put)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -109,20 +112,22 @@ Store a single cached item (overwrites existing)
 Remove a single cached item
 
 **Kind**: instance method of <code>[SimpleCache](#SimpleCache)</code>  
+**Overrides:** <code>[remove](#Cache+remove)</code>  
 
 | Param | Type |
 | --- | --- |
 | key | <code>string</code> | 
 
 <a name="MongoCache"></a>
-## MongoCache
+## MongoCache ⇐ <code>[Cache](#Cache)</code>
 **Kind**: global class  
+**Extends:** <code>[Cache](#Cache)</code>  
 **Todo**
 
 - [ ] move to separate module
 
 
-* [MongoCache](#MongoCache)
+* [MongoCache](#MongoCache) ⇐ <code>[Cache](#Cache)</code>
   * [new MongoCache([options])](#new_MongoCache_new)
   * [.get(key)](#MongoCache+get) ⇒ <code>Promise</code>
   * [.put(key, value)](#MongoCache+put)
@@ -155,6 +160,7 @@ Get a single cached item
 If the entry is not found, reject
 
 **Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
+**Overrides:** <code>[get](#Cache+get)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -173,6 +179,7 @@ mongoCache.get('foo').then(function (cached) {
 Store a single cached item (overwrites existing)
 
 **Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
+**Overrides:** <code>[put](#Cache+put)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -192,6 +199,7 @@ mongoCache.put('foo', {bar: 'baz'}).then(function () {
 Remove a single cached item
 
 **Kind**: instance method of <code>[MongoCache](#MongoCache)</code>  
+**Overrides:** <code>[remove](#Cache+remove)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -217,14 +225,15 @@ mongoCache.close().then(function () {
 });
 ```
 <a name="MemcachedCache"></a>
-## MemcachedCache
+## MemcachedCache ⇐ <code>[Cache](#Cache)</code>
 **Kind**: global class  
+**Extends:** <code>[Cache](#Cache)</code>  
 **Todo**
 
 - [ ] move to separate module
 
 
-* [MemcachedCache](#MemcachedCache)
+* [MemcachedCache](#MemcachedCache) ⇐ <code>[Cache](#Cache)</code>
   * [new MemcachedCache([options])](#new_MemcachedCache_new)
   * [.get(key)](#MemcachedCache+get) ⇒ <code>Promise</code>
   * [.put(key, value)](#MemcachedCache+put)
@@ -254,6 +263,7 @@ Get a single cached item
 If the entry is not found, reject
 
 **Kind**: instance method of <code>[MemcachedCache](#MemcachedCache)</code>  
+**Overrides:** <code>[get](#Cache+get)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -272,6 +282,7 @@ memcachedCache.get('foo').then(function (cached) {
 Store a single cached item (overwrites existing)
 
 **Kind**: instance method of <code>[MemcachedCache](#MemcachedCache)</code>  
+**Overrides:** <code>[put](#Cache+put)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -291,6 +302,7 @@ memcachedCache.put('foo', {bar: 'baz'}).then(function () {
 Remove a single cached item
 
 **Kind**: instance method of <code>[MemcachedCache](#MemcachedCache)</code>  
+**Overrides:** <code>[remove](#Cache+remove)</code>  
 
 | Param | Type |
 | --- | --- |
