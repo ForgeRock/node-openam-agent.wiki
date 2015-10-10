@@ -2,25 +2,13 @@
 <dl>
 <dt><a href="#Shield">Shield</a></dt>
 <dd></dd>
-<dt><a href="#Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.">Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
+<dt><a href="#CookieShield">CookieShield</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
 <dd></dd>
-<dt><a href="#Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.">Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
+<dt><a href="#OAuth2Shield">OAuth2Shield</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
 <dd></dd>
-<dt><a href="#Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.">Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
+<dt><a href="#BasicAuthShield">BasicAuthShield</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
 <dd></dd>
-<dt><a href="#Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield">Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
+<dt><a href="#PolicyShield">PolicyShield</a> ⇐ <code><a href="#Shield">Shield</a></code></dt>
 <dd></dd>
 </dl>
 <a name="Shield"></a>
@@ -53,34 +41,18 @@ Main shield logic; override this method. Calls fail() or success().
 | success | <code>function</code> | 
 | fail | <code>function</code> | 
 
-<a name="Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request."></a>
-## Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request. ⇐ <code>[Shield](#Shield)</code>
+<a name="CookieShield"></a>
+## CookieShield ⇐ <code>[Shield](#Shield)</code>
 **Kind**: global class  
 **Extends:** <code>[Shield](#Shield)</code>  
 
-* [Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.](#Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.) ⇐ <code>[Shield](#Shield)</code>
-  * [new Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.([options])](#new_Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request._new)
+* [CookieShield](#CookieShield) ⇐ <code>[Shield](#Shield)</code>
+  * [new CookieShield([options])](#new_CookieShield_new)
+  * [.evaluate(req, success, fail)](#CookieShield+evaluate) ⇒ <code>Promise</code>
   * [.init(agent)](#Shield+init)
-  * [.evaluate(req, success, fail)](#Shield+evaluate) ⇒ <code>Promise</code>
 
-<a name="new_Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request._new"></a>
-### new Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.([options])
+<a name="new_CookieShield_new"></a>
+### new CookieShield([options])
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -90,33 +62,12 @@ every request.([options])
 | [options.getProfiles] | <code>boolean</code> | <code>false</code> | If {true}, the agent will fetch and cache the user's profile when validating the session |
 | [options.passThrough] | <code>boolean</code> | <code>false</code> | If {true}, the shield will not enforce valid sessions. This is useful in conjunction with {getProfiles:true} when a route is public but you want fetch identity information for any logged in users. |
 
-<a name="Shield+init"></a>
-### shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it&#x27;s re-validated for
-every request..init(agent)
-Initializes the shield (used by PolicyAgent#shield()
-
-**Kind**: instance method of <code>[Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it&#x27;s re-validated for
-every request.](#Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.)</code>  
-
-| Param | Type |
-| --- | --- |
-| agent | <code>PolicyAgent</code> | 
-
-<a name="Shield+evaluate"></a>
-### shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it&#x27;s re-validated for
-every request..evaluate(req, success, fail) ⇒ <code>Promise</code>
+<a name="CookieShield+evaluate"></a>
+### cookieShield.evaluate(req, success, fail) ⇒ <code>Promise</code>
 Main shield logic; override this method. Calls fail() or success().
 
-**Kind**: instance method of <code>[Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it&#x27;s re-validated for
-every request.](#Shield implementation for validating session cookies. This shield checks if the request contains a session cookie
-and validates it against OpenAM. The session is cached if notifications are enabled, otherwise it's re-validated for
-every request.)</code>  
+**Kind**: instance method of <code>[CookieShield](#CookieShield)</code>  
+**Overrides:** <code>[evaluate](#Shield+evaluate)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -124,26 +75,28 @@ every request.)</code>
 | success | <code>function</code> | 
 | fail | <code>function</code> | 
 
-<a name="Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header."></a>
-## Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header. ⇐ <code>[Shield](#Shield)</code>
+<a name="Shield+init"></a>
+### cookieShield.init(agent)
+Initializes the shield (used by PolicyAgent#shield()
+
+**Kind**: instance method of <code>[CookieShield](#CookieShield)</code>  
+
+| Param | Type |
+| --- | --- |
+| agent | <code>PolicyAgent</code> | 
+
+<a name="OAuth2Shield"></a>
+## OAuth2Shield ⇐ <code>[Shield](#Shield)</code>
 **Kind**: global class  
 **Extends:** <code>[Shield](#Shield)</code>  
 
-* [Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.](#Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.) ⇐ <code>[Shield](#Shield)</code>
-  * [new Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.([realm])](#new_Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header._new)
+* [OAuth2Shield](#OAuth2Shield) ⇐ <code>[Shield](#Shield)</code>
+  * [new OAuth2Shield([realm])](#new_OAuth2Shield_new)
+  * [.evaluate(req, success, fail)](#OAuth2Shield+evaluate) ⇒ <code>Promise</code>
   * [.init(agent)](#Shield+init)
-  * [.evaluate(req, success, fail)](#Shield+evaluate) ⇒ <code>Promise</code>
 
-<a name="new_Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header._new"></a>
-### new Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.([realm])
+<a name="new_OAuth2Shield_new"></a>
+### new OAuth2Shield([realm])
 
 | Param | Type | Default |
 | --- | --- | --- |
@@ -153,27 +106,12 @@ issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token mus
 ```js
 curl -H 'Authorization Bearer 2dcaac7a-8ce1-4e62-8b3a-0d0b9949cc98' http://app.example.com:8080/mobile
 ```
-<a name="Shield+init"></a>
-### shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM&#x27;s /oauth2/tokeninfo service. The access_token must be sent in an Authorization header..init(agent)
-Initializes the shield (used by PolicyAgent#shield()
-
-**Kind**: instance method of <code>[Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM&#x27;s /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.](#Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.)</code>  
-
-| Param | Type |
-| --- | --- |
-| agent | <code>PolicyAgent</code> | 
-
-<a name="Shield+evaluate"></a>
-### shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM&#x27;s /oauth2/tokeninfo service. The access_token must be sent in an Authorization header..evaluate(req, success, fail) ⇒ <code>Promise</code>
+<a name="OAuth2Shield+evaluate"></a>
+### oAuth2Shield.evaluate(req, success, fail) ⇒ <code>Promise</code>
 Main shield logic; override this method. Calls fail() or success().
 
-**Kind**: instance method of <code>[Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM&#x27;s /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.](#Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.)</code>  
+**Kind**: instance method of <code>[OAuth2Shield](#OAuth2Shield)</code>  
+**Overrides:** <code>[evaluate](#Shield+evaluate)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -181,26 +119,28 @@ issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token mus
 | success | <code>function</code> | 
 | fail | <code>function</code> | 
 
-<a name="Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created."></a>
-## Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created. ⇐ <code>[Shield](#Shield)</code>
+<a name="Shield+init"></a>
+### oAuth2Shield.init(agent)
+Initializes the shield (used by PolicyAgent#shield()
+
+**Kind**: instance method of <code>[OAuth2Shield](#OAuth2Shield)</code>  
+
+| Param | Type |
+| --- | --- |
+| agent | <code>PolicyAgent</code> | 
+
+<a name="BasicAuthShield"></a>
+## BasicAuthShield ⇐ <code>[Shield](#Shield)</code>
 **Kind**: global class  
 **Extends:** <code>[Shield](#Shield)</code>  
 
-* [Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.](#Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.) ⇐ <code>[Shield](#Shield)</code>
-  * [new Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.([options])](#new_Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created._new)
+* [BasicAuthShield](#BasicAuthShield) ⇐ <code>[Shield](#Shield)</code>
+  * [new BasicAuthShield([options])](#new_BasicAuthShield_new)
+  * [.evaluate(req, success, fail)](#BasicAuthShield+evaluate) ⇒ <code>Promise</code>
   * [.init(agent)](#Shield+init)
-  * [.evaluate(req, success, fail)](#Shield+evaluate) ⇒ <code>Promise</code>
 
-<a name="new_Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created._new"></a>
-### new Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.([options])
+<a name="new_BasicAuthShield_new"></a>
+### new BasicAuthShield([options])
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -209,27 +149,12 @@ No session will be created.([options])
 | [options.service] | <code>string</code> |  | Name of the service (i.e. chain) used for authentication |
 | [options.module] | <code>string</code> |  | Name of the module used for authentication (overrides {service}) |
 
-<a name="Shield+init"></a>
-### shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created..init(agent)
-Initializes the shield (used by PolicyAgent#shield()
-
-**Kind**: instance method of <code>[Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.](#Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.)</code>  
-
-| Param | Type |
-| --- | --- |
-| agent | <code>PolicyAgent</code> | 
-
-<a name="Shield+evaluate"></a>
-### shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created..evaluate(req, success, fail) ⇒ <code>Promise</code>
+<a name="BasicAuthShield+evaluate"></a>
+### basicAuthShield.evaluate(req, success, fail) ⇒ <code>Promise</code>
 Main shield logic; override this method. Calls fail() or success().
 
-**Kind**: instance method of <code>[Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.](#Shield implementation for enforcing a basic auth header. The credentials in the Authorization will be sent to OpenAM.
-No session will be created.)</code>  
+**Kind**: instance method of <code>[BasicAuthShield](#BasicAuthShield)</code>  
+**Overrides:** <code>[evaluate](#Shield+evaluate)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -237,34 +162,28 @@ No session will be created.)</code>
 | success | <code>function</code> | 
 | fail | <code>function</code> | 
 
-<a name="Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield"></a>
-## Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield ⇐ <code>[Shield](#Shield)</code>
+<a name="Shield+init"></a>
+### basicAuthShield.init(agent)
+Initializes the shield (used by PolicyAgent#shield()
+
+**Kind**: instance method of <code>[BasicAuthShield](#BasicAuthShield)</code>  
+
+| Param | Type |
+| --- | --- |
+| agent | <code>PolicyAgent</code> | 
+
+<a name="PolicyShield"></a>
+## PolicyShield ⇐ <code>[Shield](#Shield)</code>
 **Kind**: global class  
 **Extends:** <code>[Shield](#Shield)</code>  
 
-* [Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield](#Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield) ⇐ <code>[Shield](#Shield)</code>
-  * [new Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield([applicationName])](#new_Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield_new)
+* [PolicyShield](#PolicyShield) ⇐ <code>[Shield](#Shield)</code>
+  * [new PolicyShield([applicationName])](#new_PolicyShield_new)
+  * [.evaluate(req, success, fail)](#PolicyShield+evaluate) ⇒ <code>Promise</code>
   * [.init(agent)](#Shield+init)
-  * [.evaluate(req, success, fail)](#Shield+evaluate) ⇒ <code>Promise</code>
 
-<a name="new_Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield_new"></a>
-### new Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield([applicationName])
+<a name="new_PolicyShield_new"></a>
+### new PolicyShield([applicationName])
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -279,33 +198,12 @@ app.use('/some/protected/route', agent.shield(cookieShield), agent.shield(policy
    // your route handler code here
 });
 ```
-<a name="Shield+init"></a>
-### shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield.init(agent)
-Initializes the shield (used by PolicyAgent#shield()
-
-**Kind**: instance method of <code>[Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield](#Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield)</code>  
-
-| Param | Type |
-| --- | --- |
-| agent | <code>PolicyAgent</code> | 
-
-<a name="Shield+evaluate"></a>
-### shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield.evaluate(req, success, fail) ⇒ <code>Promise</code>
+<a name="PolicyShield+evaluate"></a>
+### policyShield.evaluate(req, success, fail) ⇒ <code>Promise</code>
 Main shield logic; override this method. Calls fail() or success().
 
-**Kind**: instance method of <code>[Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield](#Shield implementation for enforcing policy decisions. This shield fetches policy decisions from OpenAM for the
-requested path, specified application name and current user. It requires a valid session cookie. Typically used in a
-chain with CookieShield)</code>  
+**Kind**: instance method of <code>[PolicyShield](#PolicyShield)</code>  
+**Overrides:** <code>[evaluate](#Shield+evaluate)</code>  
 
 | Param | Type |
 | --- | --- |
@@ -313,3 +211,12 @@ chain with CookieShield)</code>
 | success | <code>function</code> | 
 | fail | <code>function</code> | 
 
+<a name="Shield+init"></a>
+### policyShield.init(agent)
+Initializes the shield (used by PolicyAgent#shield()
+
+**Kind**: instance method of <code>[PolicyShield](#PolicyShield)</code>  
+
+| Param | Type |
+| --- | --- |
+| agent | <code>PolicyAgent</code> | 
