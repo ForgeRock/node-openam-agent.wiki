@@ -8,6 +8,8 @@
 <dd></dd>
 <dt><a href="#MemcachedCache">MemcachedCache</a> ⇐ <code><a href="#Cache">Cache</a></code></dt>
 <dd></dd>
+<dt><a href="#CouchDBCache">CouchDBCache</a> ⇐ <code><a href="#Cache">Cache</a></code></dt>
+<dd></dd>
 </dl>
 <a name="Cache"></a>
 ## *Cache*
@@ -310,9 +312,4 @@ Remove a single cached item
 
 **Example**  
 ```js
-memcachedCache.remove('foo').then(function () {
-  console.log('foo removed from cache');
-}).catch(function (err) {
-  console.error(err);
-});
-```
+memcachedCache.remove('foo').then(function 
