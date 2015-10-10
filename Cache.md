@@ -60,18 +60,19 @@ Remove a single cached item
 **Kind**: global class  
 
 * [SimpleCache](#SimpleCache)
-  * [new SimpleCache()](#new_SimpleCache_new)
+  * [new SimpleCache([options])](#new_SimpleCache_new)
   * [.get(key)](#SimpleCache+get) ⇒ <code>Promise</code>
   * [.put(key, value)](#SimpleCache+put)
   * [.remove(key)](#SimpleCache+remove) ⇒ <code>Promise</code>
 
 <a name="new_SimpleCache_new"></a>
-### new SimpleCache()
+### new SimpleCache([options])
 Cache implementation that stores entries in an object in memory (not efficient for large caches)
 
 
 | Param | Type | Description |
 | --- | --- | --- |
+| [options] | <code>object</code> | Options |
 | [options.expireAfterSeconds] | <code>number</code> | Expiration time in seconds (if undefined, entries won't expire) |
 
 **Example**  
@@ -122,19 +123,20 @@ Remove a single cached item
 
 
 * [MongoCache](#MongoCache)
-  * [new MongoCache()](#new_MongoCache_new)
+  * [new MongoCache([options])](#new_MongoCache_new)
   * [.get(key)](#MongoCache+get) ⇒ <code>Promise</code>
   * [.put(key, value)](#MongoCache+put)
   * [.remove(key)](#MongoCache+remove) ⇒ <code>Promise</code>
   * [.close()](#MongoCache+close) ⇒ <code>Promise</code>
 
 <a name="new_MongoCache_new"></a>
-### new MongoCache()
+### new MongoCache([options])
 Cache implementation for MongoDB
 
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
+| [options] | <code>object</code> |  | Options |
 | [options.url] | <code>string</code> | <code>&quot;http://localhost/openam-agent&quot;</code> | MongoDB URL |
 | [options.expireAfterSeconds] | <code>number</code> | <code>60</code> | Expiration time in seconds |
 | [options.collectionName] | <code>string</code> | <code>&quot;agentcache&quot;</code> | MongoDB collection name |
@@ -223,18 +225,19 @@ mongoCache.close().then(function () {
 
 
 * [MemcachedCache](#MemcachedCache)
-  * [new MemcachedCache()](#new_MemcachedCache_new)
+  * [new MemcachedCache([options])](#new_MemcachedCache_new)
   * [.get(key)](#MemcachedCache+get) ⇒ <code>Promise</code>
   * [.put(key, value)](#MemcachedCache+put)
   * [.remove(key)](#MemcachedCache+remove) ⇒ <code>Promise</code>
 
 <a name="new_MemcachedCache_new"></a>
-### new MemcachedCache()
+### new MemcachedCache([options])
 Cache implementation for memcached
 
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
+| [options] | <code>object</code> |  | Options |
 | [options.url] | <code>string</code> | <code>&quot;http://localhost/11211&quot;</code> | memcached URL |
 | [options.expireAfterSeconds] | <code>number</code> | <code>60</code> | Expiration time in seconds |
 
