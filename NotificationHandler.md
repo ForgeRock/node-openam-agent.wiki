@@ -1,15 +1,3 @@
-## Classes
-<dl>
-<dt><a href="#NotificationHandler">NotificationHandler</a></dt>
-<dd></dd>
-</dl>
-## Events
-<dl>
-<dt><a href="#event_session A session was updated">"session A session was updated" (notificationSet)</a></dt>
-<dd><p>Parses notifications in a notification set and emits a &#39;session&#39; event for each. CookieShield instances listen
-on this event to delete any destroyed cookies from the agent&#39;s session cache.</p>
-</dd>
-</dl>
 <a name="NotificationHandler"></a>
 ## NotificationHandler
 **Kind**: global class  
@@ -18,6 +6,7 @@ on this event to delete any destroyed cookies from the agent&#39;s session cache
   * [new NotificationHandler([options])](#new_NotificationHandler_new)
   * [.router](#NotificationHandler+router) : <code>express~Router</code>
   * [.logger](#NotificationHandler+logger) : <code>winston~Logger</code> &#124; <code>Logger</code>
+  * [.sessionNotification(notificationSet)](#NotificationHandler+sessionNotification)
 
 <a name="new_NotificationHandler_new"></a>
 ### new NotificationHandler([options])
@@ -40,7 +29,7 @@ When a notification is received, its contents will be parsed and handled by one 
 ```js
 var app = require('express')(),
     agent = new (require('openam-agent').PolicyAgent)({...});
-    
+
 app.use(agent.notifications)
 ```
 <a name="NotificationHandler+logger"></a>
@@ -48,12 +37,13 @@ app.use(agent.notifications)
 Logger
 
 **Kind**: instance property of <code>[NotificationHandler](#NotificationHandler)</code>  
-<a name="event_session A session was updated"></a>
-## "session A session was updated" (notificationSet)
+<a name="NotificationHandler+sessionNotification"></a>
+### notificationHandler.sessionNotification(notificationSet)
 Parses notifications in a notification set and emits a 'session' event for each. CookieShield instances listen
 on this event to delete any destroyed cookies from the agent's session cache.
 
-**Kind**: event emitted  
+**Kind**: instance method of <code>[NotificationHandler](#NotificationHandler)</code>  
+**Emits**: <code>event:session</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
