@@ -119,9 +119,7 @@ Main shield logic; override this method. Calls fail() or success().
 <a name="new_OAuth2Shield_new"></a>
 ### new OAuth2Shield()
 Shield implementation for enforcing Oauth2 access_tokens. This Shield implementation validates an OAuth2 access_token
-issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header:
-
-Authorization: Bearer 0b79bab50daca910b000d4f1a2b675d604257e42
+issued by OpenAM, using OpenAM's /oauth2/tokeninfo service. The access_token must be sent in an Authorization header.
 
 **Example**  
 ```js
