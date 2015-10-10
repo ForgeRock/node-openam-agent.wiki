@@ -1,105 +1,186 @@
-#### constructor(config)
-The constructor function, whose argument should be an object of config options (listed below).
+<a name="PolicyAgent"></a>
+## PolicyAgent
+**Kind**: global class  
 
-```javascript
+* [PolicyAgent](#PolicyAgent)
+  * [new PolicyAgent(options)](#new_PolicyAgent_new)
+  * _instance_
+    * [.id](#PolicyAgent+id)
+    * [.openAMClient](#PolicyAgent+openAMClient) : <code>\*</code> &#124; <code>OpenAMClient</code>
+    * [.logger](#PolicyAgent+logger) : <code>winston~Logger</code> &#124; <code>\*</code>
+    * [.notifications](#PolicyAgent+notifications) : <code>\*</code> &#124; <code>NotificationHandler</code>
+    * [.sessionCache](#PolicyAgent+sessionCache) : <code>\*</code> &#124; <code>SimpleCache</code>
+    * [.serverInfo](#PolicyAgent+serverInfo) ⇒ <code>object</code>
+    * [.agentSession](#PolicyAgent+agentSession) ⇒ <code>Promise</code>
+    * [.authenticateAgent()](#PolicyAgent+authenticateAgent) ⇒ <code>Promise</code>
+    * [.validateSession(sessionId)](#PolicyAgent+validateSession) ⇒ <code>Promise</code>
+    * [.getUserProfile(userId, realm, sessionId)](#PolicyAgent+getUserProfile) ⇒ <code>Promise</code>
+    * [.getPolicyDecision(params)](#PolicyAgent+getPolicyDecision) ⇒ <code>Promise</code>
+    * [.registerSessionListener(sessionId)](#PolicyAgent+registerSessionListener) ⇒ <code>Promise</code>
+    * [.shield(shield)](#PolicyAgent+shield) ⇒ <code>function</code>
+  * _inner_
+    * [~reRequest(reqFn, attempts, [name])](#PolicyAgent..reRequest)
+
+<a name="new_PolicyAgent_new"></a>
+### new PolicyAgent(options)
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| options | <code>object</code> |  |  |
+| options.serverUrl | <code>string</code> |  | The deployment URI of the OpenAM server, e.g. http://openam.example.com:8080/openam |
+| options.username | <code>string</code> |  | Agent username (needed for certain operations, e.g. policy decision requests) |
+| options.password | <code>string</code> |  | Agent password (needed for certain operations, e.g. policy decision requests) |
+| options.realm | <code>string</code> | <code>&quot;/&quot;</code> | Agent realm (needed for certain operations, e.g. policy decision requests) |
+| [options.notificationsEnabled] | <code>boolean</code> |  | If enabled, the agent will cache sessions and register a change listener for them in OpenAM. Cached sessions will not be revalidated against OpenAM. The notifications middleware has be added to the express application for notifications to work (adds an /agent/notifications endpoint which can receive notifications from OpenAM). |
+| [options.notificationRoute] | <code>string</code> |  | The route on which the notifications middleware is mounted. |
+| [options.appUrl] | <code>string</code> |  | The root URL of the application, e.g. http://app.example.com:8080 (required for notifications) |
+| options.errorPage | <code>function</code> |  | Callback function; If present, the function's return value will be sent as an error page, otherwise the default error template will be used. |
+| [options.logger] | <code>winston~Logger</code> | <code>new Logger()</code> | A winstonjs logger instance. If undefined, a new Console logger is created. |
+| [options.logLevel] | <code>string</code> | <code>&quot;error&quot;</code> | logging level see winston's documentation Default: error. Only used when logger is undefined. |
+
+**Example**  
+```js
+var express = require('express'),
+    openamAgent = require('openam-agent')
+    PolicyAgent = openamAgent.PolicyAgent,
+    CookieShield = openamAgent.CookieShield,
+    MemcachedCache = openamAgent.MemcachedCache;
+
 var config = {
-    serverUrl: 'http://openam.example.com:8080/openam',
-    appUrl: 'http://app.example.com:8080',
-    notificationRoute: '/',
-    notificationsEnabled: true,
-    username: 'my-agent',
-    password: 'changeit',
-    realm: '/',
-    logLevel: 'info'
+   serverUrl: 'http://openam.example.com:8080/openam',
+   appUrl: 'http://app.example.com:8080',
+   notificationRoute: '/',
+   notificationsEnabled: true,
+   username: 'my-agent',
+   password: 'changeit',
+   realm: '/',
+   logLevel: 'info',
+   cache: new MemcachedCache({url: 'localhost:11211', expiresAfterSeconds: 600}),
+   errorPage: function (status, message, details) {
+       return '<html><body><h1>' + status + ' - '  + message + '</h1></body></html>'
+   }
 };
 
 var agent = new PolicyAgent(config);
+var app = express();
+
+app.use(agent.shield(new CookieShield()));
+app.use('/foo/bar/baz', agent.notifications);
+
+app.listen(8080);
 ```
-
-#### Config options
-* **serverUrl**: The deployment URI of the OpenAM server, e.g. `http://openam.example.com:8080/openam`,
-
-* **appUrl**: The root URL of the application, e.g. `http://app.example.com:8080`.
-
-* **notificationsEnabled**: If enabled, the agent will cache sessions and register a change listener for them in OpenAM. 
-Cached sessions will not be revalidated against OpenAM.
-The notifications middleware has be added to the express application for notifications to work (adds an `/agent/notifications` endpoint 
-which can receive notifications from OpenAM). 
-
-* **notificationRoute**: The route to which the `notifications` middleware is attached.
-
-    ```javascript
-    app.use('/foo/bar/baz', agent.notifications);
-    app.listen(8080);
-    ```
-
-    In the above case the `notificationRoute` should be `/foo/bar/baz`. Notifications will be 
-    sent to `http://app.example.com:8080/foo/bar/baz/agent/notifications`.
-
-* **username**: The agent's username in OpenAM
-
-* **password**: The agent's password in OpenAM
-
-* **realm**: Name of the realm in OpenAM in which the agent profile exists. Default: `/`
-
-* **errorPage**: Callback function; If present, the function's return value will be sent as an error page, otherwise the default error
-template will be used.
-
-    ```javascript
-    config = {
-        ...
-        errorPage: function (status, message, details) {
-            return '<html><body><h1>' + status + ' - '  + message + '</h1></body></html>'
-        }
-        ...
-    }
-    ```
-
-* **logger**: `winston Logger` A winstonjs logger instance. If falsy, a new Console logger is created. 
-
-* **logLevel**: logging level [see winston's documentation](https://github.com/winstonjs/winston#logging-levels) 
-Default: `error`. Only used when **logger** is falsy.
- 
-#### id
+<a name="PolicyAgent+id"></a>
+### policyAgent.id
 Short random ID that lets you differentiate agents in logs, etc.
- 
-#### config
-The config object passed to the constructor.
- 
-#### serverInfo
-A Promise returned by `getServerInfo()`. Once resolved, the response is mixed into the `serverInfo` object.
 
-#### agentSession
-Originally an empty Promise (haha). Whenever a certain client request needs an agent session, the agent will get 
-authenticated and `agentSession` will become a Promise returned by `authenticateAgent()`. Once resolved, the response 
-is mixed into the `agentSession` object.
+**Kind**: instance property of <code>[PolicyAgent](#PolicyAgent)</code>  
+<a name="PolicyAgent+openAMClient"></a>
+### policyAgent.openAMClient : <code>\*</code> &#124; <code>OpenAMClient</code>
+OpenAM client used by the agent and its shields
 
-#### openAMClient
-An instance of `OpenAMClient`.
+**Kind**: instance property of <code>[PolicyAgent](#PolicyAgent)</code>  
+<a name="PolicyAgent+logger"></a>
+### policyAgent.logger : <code>winston~Logger</code> &#124; <code>\*</code>
+Logger
 
-#### notifications
-An instance of `NotificationHandler` that also serves as an `EventEmitter`. Events are emitted when notifications are
-received.
+**Kind**: instance property of <code>[PolicyAgent](#PolicyAgent)</code>  
+<a name="PolicyAgent+notifications"></a>
+### policyAgent.notifications : <code>\*</code> &#124; <code>NotificationHandler</code>
+Notification handler
 
-##### notifications.routes
-Express middleware that has a single route: `/agent/notifications`.
+**Kind**: instance property of <code>[PolicyAgent](#PolicyAgent)</code>  
+<a name="PolicyAgent+sessionCache"></a>
+### policyAgent.sessionCache : <code>\*</code> &#124; <code>SimpleCache</code>
+Session cache
 
-##### Events
-* **session**: a session service notification is received. Callbacks will be called with a `session` argument.
+**Kind**: instance property of <code>[PolicyAgent](#PolicyAgent)</code>  
+<a name="PolicyAgent+serverInfo"></a>
+### policyAgent.serverInfo ⇒ <code>object</code>
+Fetches the OpenAM server info when the agent is instantiated
 
-#### authenticateAgent()
-Authenticates the policy agent using the credentials in the config object. Returns `Promise`.
+**Kind**: instance property of <code>[PolicyAgent](#PolicyAgent)</code>  
+**Returns**: <code>object</code> - Server info  
+<a name="PolicyAgent+agentSession"></a>
+### policyAgent.agentSession ⇒ <code>Promise</code>
+The agent's own OpenAM session. It will only get created when it is needed by some request.
 
-#### validateSession(sessionId)
-Validates a given sessionId against OpenAM and adds a session listener if valid. Returns `Promise`.
+**Kind**: instance property of <code>[PolicyAgent](#PolicyAgent)</code>  
+<a name="PolicyAgent+authenticateAgent"></a>
+### policyAgent.authenticateAgent() ⇒ <code>Promise</code>
+Authenticates the policy agent using the credentials in the config object.
 
-#### getUserProfile(userId, realm)
-Fetches the user profile for a give UID.
+**Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
+<a name="PolicyAgent+validateSession"></a>
+### policyAgent.validateSession(sessionId) ⇒ <code>Promise</code>
+Validates a given sessionId against OpenAM and adds a session listener if valid.
 
-#### getPolicyDecision(params)
-Gets policy decisions from OpenAM for the `req.originalUrl` resource and the application name specified in the agent 
-config (`req` must be an instance of `IncomingRequest`). Returns `Promise`.
+**Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
 
-#### registerSessionListener(sessionId)
-Constructs a `RequestSet` document containing a `AddSessionListener` node for `sessionId`, and sends it to the 
-SessionService. Returns `Promise`.
+| Param | Type | Description |
+| --- | --- | --- |
+| sessionId | <code>string</code> | The client's OpenAM session ID |
+
+<a name="PolicyAgent+getUserProfile"></a>
+### policyAgent.getUserProfile(userId, realm, sessionId) ⇒ <code>Promise</code>
+Fetches the user profile for a given username (uid) and saves it to the sessionCache.
+
+**Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| userId | <code>string</code> | The user's uid |
+| realm | <code>string</code> | The user's realm |
+| sessionId | <code>string</code> | The user's session ID |
+
+<a name="PolicyAgent+getPolicyDecision"></a>
+### policyAgent.getPolicyDecision(params) ⇒ <code>Promise</code>
+Gets policy decisions from OpenAM for the req.originalUrl resource and the application name specified in the
+agent config (req must be an instance of IncomingRequest).
+
+**Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| params | <code>object</code> | OpenAM policy request params object |
+
+<a name="PolicyAgent+registerSessionListener"></a>
+### policyAgent.registerSessionListener(sessionId) ⇒ <code>Promise</code>
+Constructs a RequestSet document containing a AddSessionListener node for sessionId, and sends it to the
+SessionService.
+
+**Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sessionId | <code>string</code> | The user's session ID |
+
+<a name="PolicyAgent+shield"></a>
+### policyAgent.shield(shield) ⇒ <code>function</code>
+Initializes the shield and returns an express middleware function that evaluates the shield.
+
+**Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| shield | <code>Shield</code> | Shield implementation |
+
+**Example**  
+```js
+var agent = new PolicyAgent({...}),
+    cookieShield = new CookieShield(),
+    app = express();
+
+app.use(agent.shield(cookieShield));
+```
+<a name="PolicyAgent..reRequest"></a>
+### PolicyAgent~reRequest(reqFn, attempts, [name])
+Runs a request-promise type function several times if it fails with a 401 status code;
+creates a new agent session before sending the request again
+
+**Kind**: inner method of <code>[PolicyAgent](#PolicyAgent)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| reqFn |  | Function that returns a Promise |
+| attempts |  | Number number of attempts to retry the function; default: 0 (no retries) |
+| [name] | <code>string</code> | Name |
