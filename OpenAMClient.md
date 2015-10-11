@@ -9,6 +9,7 @@
   * [.logout(sessionId)](#OpenAMClient+logout) ⇒ <code>Promise</code>
   * [.validateSession(sessionId)](#OpenAMClient+validateSession) ⇒ <code>Promise</code>
   * [.getLoginUrl(req)](#OpenAMClient+getLoginUrl) ⇒ <code>string</code>
+  * [.getCDSSOUrl(req, provider)](#OpenAMClient+getCDSSOUrl) ⇒ <code>string</code>
   * [.getPolicyDecision(params, sessionId, cookieName)](#OpenAMClient+getPolicyDecision) ⇒ <code>Promise</code>
   * [.sessionServiceRequest(requestSet)](#OpenAMClient+sessionServiceRequest) ⇒ <code>Promise</code>
   * [.validateAccessToken(accessToken, [realm])](#OpenAMClient+validateAccessToken) ⇒ <code>Promise</code>
@@ -74,9 +75,20 @@ Returns an OpenAM login URL with the goto query parameter set to the original UR
 
 **Kind**: instance method of <code>[OpenAMClient](#OpenAMClient)</code>  
 
-| Param | Type |
-| --- | --- |
-| req | <code>express~Request</code> | 
+| Param | Type | Description |
+| --- | --- | --- |
+| req | <code>express~Request</code> | Request |
+
+<a name="OpenAMClient+getCDSSOUrl"></a>
+### openAMClient.getCDSSOUrl(req, provider) ⇒ <code>string</code>
+Constructs a CDSSO login URL
+
+**Kind**: instance method of <code>[OpenAMClient](#OpenAMClient)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| req | <code>express~Request</code> | Request |
+| provider | <code>string</code> | ProviderId (app URL) |
 
 <a name="OpenAMClient+getPolicyDecision"></a>
 ### openAMClient.getPolicyDecision(params, sessionId, cookieName) ⇒ <code>Promise</code>
