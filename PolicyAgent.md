@@ -212,13 +212,22 @@ app.use(agent.shield(cookieShield));
 Expressjs middleware factory that returns a function which handles CDSSO (parses the LARES data and sets the session
 cookie)
 
+Note that in order for CDSSO to work, you must have the following:
+- An agent profile in OpenAM of type "WebAgent" with all alternative app URLs listed in the "Agent Root URL for
+CDSSO" (agentRootURL) property
+- The cdsso middleware mounted to the express application
+- A CookieShield mounted to a path with the cdsso option set to true
+
 **Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
 **Returns**: <code>function</code> - Express middleware  
 **Example**  
 ```js
-var agent = new require('openam-agent').PolicyAgent({...}),
+var openamAgent = require('openam-agent'),
+    agent = new openamAgent.PolicyAgent({...}),
     app = require('express')();
+
 app.use(agent.cdsso());
+app.get('/', new openamAgent.CookieShield(cdsso: true));
 ```
 <a name="PolicyAgent+getSessionIdFromLARES"></a>
 ### policyAgent.getSessionIdFromLARES(lares) ⇒ <code>Promise</code>
