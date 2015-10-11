@@ -14,7 +14,7 @@
   * [.serverInfo](#PolicyAgent+serverInfo) : <code>Promise</code>
   * [.agentSession](#PolicyAgent+agentSession) : <code>Promise</code>
   * [.init()](#PolicyAgent+init)
-  * [.reRequest(reqFn, attempts, [name])](#PolicyAgent+reRequest)
+  * [.reRequest(reqFn, attempts, [name])](#PolicyAgent+reRequest) ⇒ <code>Promise</code>
   * [.authenticateAgent()](#PolicyAgent+authenticateAgent) ⇒ <code>Promise</code>
   * [.validateSession(sessionId)](#PolicyAgent+validateSession) ⇒ <code>Promise</code>
   * [.getUserProfile(userId, realm, sessionId)](#PolicyAgent+getUserProfile) ⇒ <code>Promise</code>
@@ -128,7 +128,7 @@ Initializes the agent (gets server info)
 
 **Kind**: instance method of <code>[PolicyAgent](#PolicyAgent)</code>  
 <a name="PolicyAgent+reRequest"></a>
-### policyAgent.reRequest(reqFn, attempts, [name])
+### policyAgent.reRequest(reqFn, attempts, [name]) ⇒ <code>Promise</code>
 Runs a request-promise type function several times if it fails with a 401 status code;
 creates a new agent session before sending the request again
 
