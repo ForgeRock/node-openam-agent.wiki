@@ -65,6 +65,7 @@ every request.
 | [options.noRedirect] | <code>boolean</code> |  | if {true}, the agent will not redirect to OpenAM's login page for authentication, only return a 401 response |
 | [options.getProfiles] | <code>boolean</code> | <code>false</code> | If {true}, the agent will fetch and cache the user's profile when validating the session |
 | [options.passThrough] | <code>boolean</code> | <code>false</code> | If {true}, the shield will not enforce valid sessions. This is useful in conjunction with {getProfiles:true} when a route is public but you want fetch identity information for any logged in users. |
+| [options.cdsso] | <code>boolean</code> | <code>false</code> | Enable CDSSO mode (you must also mount the agent.cdsso() middleware to your application) |
 
 <a name="CookieShield+evaluate"></a>
 ### cookieShield.evaluate(req, success, fail) ⇒ <code>Promise</code>
@@ -234,3 +235,4 @@ Initializes the shield (used by PolicyAgent#shield()
 | Param | Type |
 | --- | --- |
 | agent | <code>PolicyAgent</code> | 
+
