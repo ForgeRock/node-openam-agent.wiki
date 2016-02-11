@@ -227,7 +227,7 @@ var openamAgent = require('openam-agent'),
     app = require('express')();
 
 app.use(agent.cdsso());
-app.get('/', new openamAgent.CookieShield(cdsso: true));
+app.get('/', new openamAgent.CookieShield({cdsso: true}));
 ```
 <a name="PolicyAgent+getSessionIdFromLARES"></a>
 ### policyAgent.getSessionIdFromLARES(lares) ⇒ <code>Promise</code>
