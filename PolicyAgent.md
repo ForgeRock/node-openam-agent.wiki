@@ -276,7 +276,7 @@ var openamAgent = require('openam-agent'),
     agent = new openamAgent.PolicyAgent({...}),
     app = require('express')();
 
-app.use(agent.cdsso('/my/cdsso/path));
+app.use(agent.cdsso('/my/cdsso/path'));
 app.get('/', new openamAgent.CookieShield(cdsso: true));
 ```
 <a name="PolicyAgent+getSessionIdFromLARES"></a>
