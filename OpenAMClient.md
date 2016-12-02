@@ -1,21 +1,23 @@
 <a name="OpenAMClient"></a>
+
 ## OpenAMClient
 **Kind**: global class  
 
 * [OpenAMClient](#OpenAMClient)
-  * [new OpenAMClient(serverUrl)](#new_OpenAMClient_new)
-  * [.getServerInfo()](#OpenAMClient+getServerInfo) ⇒ <code>Promise</code>
-  * [.authenticate(username, password, [realm], [service], [module], [noSession])](#OpenAMClient+authenticate) ⇒ <code>Promise</code>
-  * [.logout(sessionId)](#OpenAMClient+logout) ⇒ <code>Promise</code>
-  * [.validateSession(sessionId)](#OpenAMClient+validateSession) ⇒ <code>Promise</code>
-  * [.getLoginUrl(req)](#OpenAMClient+getLoginUrl) ⇒ <code>string</code>
-  * [.getCDSSOUrl(req, provider)](#OpenAMClient+getCDSSOUrl) ⇒ <code>string</code>
-  * [.getPolicyDecision(params, sessionId, cookieName)](#OpenAMClient+getPolicyDecision) ⇒ <code>Promise</code>
-  * [.sessionServiceRequest(requestSet)](#OpenAMClient+sessionServiceRequest) ⇒ <code>Promise</code>
-  * [.validateAccessToken(accessToken, [realm])](#OpenAMClient+validateAccessToken) ⇒ <code>Promise</code>
-  * [.getProfile(userId, realm, sessionId, cookieName)](#OpenAMClient+getProfile) ⇒ <code>Promise</code>
+    * [new OpenAMClient(serverUrl)](#new_OpenAMClient_new)
+    * [.getServerInfo()](#OpenAMClient+getServerInfo) ⇒ <code>Promise</code>
+    * [.authenticate(username, password, [realm], [service], [module], [noSession])](#OpenAMClient+authenticate) ⇒ <code>Promise</code>
+    * [.logout(sessionId)](#OpenAMClient+logout) ⇒ <code>Promise</code>
+    * [.validateSession(sessionId)](#OpenAMClient+validateSession) ⇒ <code>Promise</code>
+    * [.getLoginUrl(goto)](#OpenAMClient+getLoginUrl) ⇒ <code>string</code>
+    * [.getCDSSOUrl(target, provider)](#OpenAMClient+getCDSSOUrl) ⇒ <code>string</code>
+    * [.getPolicyDecision(params, sessionId, cookieName)](#OpenAMClient+getPolicyDecision) ⇒ <code>Promise</code>
+    * [.sessionServiceRequest(requestSet)](#OpenAMClient+sessionServiceRequest) ⇒ <code>Promise</code>
+    * [.validateAccessToken(accessToken, [realm])](#OpenAMClient+validateAccessToken) ⇒ <code>Promise</code>
+    * [.getProfile(userId, realm, sessionId, cookieName)](#OpenAMClient+getProfile) ⇒ <code>Promise</code>
 
 <a name="new_OpenAMClient_new"></a>
+
 ### new OpenAMClient(serverUrl)
 This class is used to access OpenAM APIs.
 
@@ -25,12 +27,14 @@ This class is used to access OpenAM APIs.
 | serverUrl | <code>string</code> | OpenAM server URL |
 
 <a name="OpenAMClient+getServerInfo"></a>
+
 ### openAMClient.getServerInfo() ⇒ <code>Promise</code>
 Gets the results of /json/serverinfo/*
 
 **Kind**: instance method of <code>[OpenAMClient](#OpenAMClient)</code>  
 **Returns**: <code>Promise</code> - Server info  
 <a name="OpenAMClient+authenticate"></a>
+
 ### openAMClient.authenticate(username, password, [realm], [service], [module], [noSession]) ⇒ <code>Promise</code>
 Sends an authentication request to OpenAM. Returns Promise. The module argument overrides service. The default
 realm is /. If noSession is true, the credentials will be validated but no session will be created.
@@ -48,6 +52,7 @@ realm is /. If noSession is true, the credentials will be validated but no sessi
 | [noSession] | <code>boolean</code> |  | If true, no session will be created |
 
 <a name="OpenAMClient+logout"></a>
+
 ### openAMClient.logout(sessionId) ⇒ <code>Promise</code>
 Sends a logout request to OpenAM to to destroy the session identified by sessionId
 
@@ -59,6 +64,7 @@ Sends a logout request to OpenAM to to destroy the session identified by session
 | sessionId | <code>string</code> | OpenAM dession ID |
 
 <a name="OpenAMClient+validateSession"></a>
+
 ### openAMClient.validateSession(sessionId) ⇒ <code>Promise</code>
 Validates a given sessionId against OpenAM.
 
@@ -70,27 +76,30 @@ Validates a given sessionId against OpenAM.
 | sessionId | 
 
 <a name="OpenAMClient+getLoginUrl"></a>
-### openAMClient.getLoginUrl(req) ⇒ <code>string</code>
+
+### openAMClient.getLoginUrl(goto) ⇒ <code>string</code>
 Returns an OpenAM login URL with the goto query parameter set to the original URL in req.
 
 **Kind**: instance method of <code>[OpenAMClient](#OpenAMClient)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| req | <code>express~Request</code> | Request |
+| goto | <code>string</code> | Target URL |
 
 <a name="OpenAMClient+getCDSSOUrl"></a>
-### openAMClient.getCDSSOUrl(req, provider) ⇒ <code>string</code>
+
+### openAMClient.getCDSSOUrl(target, provider) ⇒ <code>string</code>
 Constructs a CDSSO login URL
 
 **Kind**: instance method of <code>[OpenAMClient](#OpenAMClient)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| req | <code>express~Request</code> | Request |
+| target | <code>string</code> | Target URL |
 | provider | <code>string</code> | ProviderId (app URL) |
 
 <a name="OpenAMClient+getPolicyDecision"></a>
+
 ### openAMClient.getPolicyDecision(params, sessionId, cookieName) ⇒ <code>Promise</code>
 Gets policy decisions from OpenAM for params. params must be a well formatted OpenAM policy request object.
 It needs a valid sessionId and cookieName in order to make the request. (The user to whom the session belongs needs
@@ -106,6 +115,7 @@ to have the REST calls for policy evaluation privilege in OpenAM.
 | cookieName | <code>string</code> | OpenAM session cookie name |
 
 <a name="OpenAMClient+sessionServiceRequest"></a>
+
 ### openAMClient.sessionServiceRequest(requestSet) ⇒ <code>Promise</code>
 Sends requestSet to the SessionService. requestSet must be a properly formatted XML document.
 
@@ -117,6 +127,7 @@ Sends requestSet to the SessionService. requestSet must be a properly formatted 
 | requestSet | <code>object</code> | Session service request set |
 
 <a name="OpenAMClient+validateAccessToken"></a>
+
 ### openAMClient.validateAccessToken(accessToken, [realm]) ⇒ <code>Promise</code>
 Validates the OAuth2 access_token in the specified realm.
 
@@ -129,6 +140,7 @@ Validates the OAuth2 access_token in the specified realm.
 | [realm] | <code>string</code> | <code>&quot;/&quot;</code> |  |
 
 <a name="OpenAMClient+getProfile"></a>
+
 ### openAMClient.getProfile(userId, realm, sessionId, cookieName) ⇒ <code>Promise</code>
 Gets a user's profile (requires an agent or admin session).
 
@@ -141,3 +153,4 @@ Gets a user's profile (requires an agent or admin session).
 | realm | <code>string</code> | OpenAM realm name |
 | sessionId | <code>string</code> | a valid session ID with permissions to read user identities from the specified realm |
 | cookieName | <code>string</code> | OpenAM session cookie name |
+
