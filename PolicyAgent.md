@@ -181,7 +181,7 @@ Sets the session cookie on the response
 
 | Param | Type | Description |
 | --- | --- | --- |
-| res | <code>express~Response</code> | Express Response |
+| res | <code>http~ServerResponse</code> | Express Response |
 | sessionId | <code>string</code> | OpenAM Session ID |
 
 <a name="PolicyAgent+getSessionIdFromRequest"></a>
@@ -194,7 +194,7 @@ Gets the session ID from the session cookie in the request
 
 | Param | Type | Description |
 | --- | --- | --- |
-| req | <code>express~Response</code> | Express Request |
+| req | <code>http~IncomingMessage</code> | Express Request |
 
 <a name="PolicyAgent+getUserProfile"></a>
 
@@ -246,11 +246,27 @@ Initializes the shield and returns an express middleware function that evaluates
 
 **Example**  
 ```js
-var agent = new PolicyAgent({...}),
-    cookieShield = new CookieShield(),
-    app = express();
+var agent = new PolicyAgent(config);
+var cookieShield = new CookieShield({getProfiles: true});
 
+// Express
+var app = express();
 app.use(agent.shield(cookieShield));
+app.listen(3000);
+
+// Vanilla Node.js
+var server = http.createServer(function (req, res) {
+     var middleware = agent.shield(shield);
+
+     if (req.url.match(/some\/path$/) {
+         middleware(req, res, function () {
+             res.writeHead(200);
+             res.write('Hello ' + req.session.data.username);
+             res.end();
+         });
+     }
+});
+server.listen(3000);
 ```
 <a name="PolicyAgent+cdsso"></a>
 
@@ -300,7 +316,7 @@ Returns a regular login URL
 
 | Param | Type | Description |
 | --- | --- | --- |
-| req | <code>express~Request</code> | Request |
+| req | <code>http~IncomingMessage</code> | Request |
 
 <a name="PolicyAgent+getCDSSOUrl"></a>
 
@@ -311,7 +327,7 @@ Returns a CDSSO login URL
 
 | Param | Type | Description |
 | --- | --- | --- |
-| req | <code>express~Request</code> | Request |
+| req | <code>http~IncomingMessage</code> | Request |
 
 <a name="PolicyAgent+sessionNotification"></a>
 
